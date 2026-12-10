@@ -21,13 +21,13 @@ diagram:
         - '\usepackage{setcards}'
 ---
 
-# Le jeu SET {background-color="black" background-position="center"}
+# Le jeu SET {background-color="black" background-position="middle"}
 
 # {background-image="images/board_game_set.png" background-size="contain" background-position="center"}
 
 ## Le jeu SET
 
-- SET est un jeu de cartes inventé par Marsha Falco en 1974 et publié par \textit{Set Enterprises} en 1991.
+- SET est un jeu de cartes inventé par Marsha Falco en 1974 et publié par *Set Enterprises* en 1991.
 - Le jeu est constitué de cartes toutes différentes qui se distinguent selon 4 caractéristiques :
     - Nombre : 1, 2 ou 3 
     - Couleur : rouge, violet ou turquoise
@@ -184,8 +184,8 @@ Sur chaque carte du jeu SET est imprimé un certain nombre de symboles, comme su
 
 Trouver le maximum de **sets**. Un **set** est composé de trois cartes dont les quatre caractéristiques (prises séparément) sont :
 
-- soit totalement identiques (par exemple les trois cartes ont la même couleur),
-- soit totalement différentes (par exemple chacune des trois cartes est d'une couleur différente).
+- soit totalement identiques (par exemple, les trois cartes ont la même couleur),
+- soit totalement différentes (par exemple, chacune des trois cartes est d'une couleur différente).
 
 ## Un SET
 
@@ -299,7 +299,7 @@ Un attribut identique et trois attributs différents.
 
 ## Un SET
 
-Quatres attributs différents.
+Quatre attributs différents.
 
 . . .
 
@@ -332,12 +332,117 @@ Quatres attributs différents.
 
 - Remplissages différents, formes différentes, nombres différents et couleurs différentes.
 
+## Est-ce un SET ?
+
+::: {style="text-align: center;"}
+
+```{.tikz}
+%%| filename: exercice-triplet-set-1
+%%| width: 80%
+
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{1}{1}{1}{1}
+\setcard{(5,0)}{2}{2}{2}{2}{1}
+\setcard{(10,0)}{3}{3}{3}{3}{1}
+\end{tikzpicture}
+```
+
+:::
+
+. . .
+
+**Oui.** Pour chacun des quatre attributs, les trois valeurs sont différentes.
+
+## Est-ce un SET ?
+
+::: {style="text-align: center;"}
+
+```{.tikz}
+%%| filename: exercice-triplet-set-2
+%%| width: 80%
+
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{2}{1}{2}{1}
+\setcard{(5,0)}{2}{2}{1}{2}{1}
+\setcard{(10,0)}{3}{2}{1}{3}{1}
+\end{tikzpicture}
+```
+
+:::
+
+. . .
+
+**Non.** Deux cartes ont la même forme et la troisième a une forme différente.
+
+## Est-ce un SET ?
+
+::: {style="text-align: center;"}
+
+```{.tikz}
+%%| filename: exercice-triplet-set-3
+%%| width: 80%
+
+\begin{tikzpicture}
+\setcard{(0,0)}{2}{1}{2}{3}{1}
+\setcard{(5,0)}{2}{2}{3}{3}{1}
+\setcard{(10,0)}{2}{3}{1}{3}{1}
+\end{tikzpicture}
+```
+
+:::
+
+. . .
+
+**Oui.** Le nombre et la forme sont identiques. Les couleurs et les remplissages sont tous différents.
+
+## Est-ce un SET ?
+
+::: {style="text-align: center;"}
+
+```{.tikz}
+%%| filename: exercice-triplet-set-4
+%%| width: 80%
+
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{1}{3}{1}{1}
+\setcard{(5,0)}{2}{1}{3}{2}{1}
+\setcard{(10,0)}{3}{2}{3}{3}{1}
+\end{tikzpicture}
+```
+
+:::
+
+. . .
+
+**Non.** Deux cartes ont le même remplissage et la troisième a un remplissage différent.
+
+## Est-ce un SET ?
+
+::: {style="text-align: center;"}
+
+```{.tikz}
+%%| filename: exercice-triplet-set-5
+%%| width: 80%
+
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{3}{2}{1}{1}
+\setcard{(5,0)}{2}{3}{3}{1}{1}
+\setcard{(10,0)}{3}{3}{1}{1}{1}
+\end{tikzpicture}
+```
+
+:::
+
+. . .
+
+**Oui.** La forme et le remplissage sont identiques. Les nombres et les couleurs sont tous différents.
+
 ## Règle du jeu
 
 - Toutes les cartes sont mélangées. 
-- On tire 12 cartes et on les dispose selon 4 colonnes et 3 lignes.
+- On tire 12 cartes et on les dispose en 4 colonnes et 3 lignes.
 - Tout le monde joue en même temps. Le premier joueur qui voit un **set** dit **SET** et le montre aux autres.
-- Si le **set** est bon, le joueur prend les trois cartes et les garde dans sa pile de gain.
+- Si le **set** est bon, le joueur prend les trois cartes et les garde dans sa pile de gains.
 - On complète avec trois cartes de la pioche.
 
 ## Règle du jeu
@@ -382,6 +487,18 @@ Quatres attributs différents.
 \setcard{(10,-14)}{2}{3}{3}{3}{1}
 \setcard{(15,-14)}{3}{3}{3}{2}{1}
 
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (0,{0+3.2}) {1};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (5,{0+3.2}) {2};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (10,{0+3.2}) {3};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (15,{0+3.2}) {4};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (0,{-7+3.2}) {5};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (5,{-7+3.2}) {6};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (10,{-7+3.2}) {7};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (15,{-7+3.2}) {8};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (0,{-14+3.2}) {9};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (5,{-14+3.2}) {10};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (10,{-14+3.2}) {11};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (15,{-14+3.2}) {12};
 \end{tikzpicture}
 ```
 
@@ -423,6 +540,18 @@ Quatres attributs différents.
 \setcard{(10,-14)}{2}{3}{3}{3}{0.25}
 \setcard{(15,-14)}{3}{3}{3}{2}{1}
 
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (0,{0+3.2}) {1};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (5,{0+3.2}) {2};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (10,{0+3.2}) {3};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (15,{0+3.2}) {4};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (0,{-7+3.2}) {5};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (5,{-7+3.2}) {6};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (10,{-7+3.2}) {7};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (15,{-7+3.2}) {8};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (0,{-14+3.2}) {9};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (5,{-14+3.2}) {10};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (10,{-14+3.2}) {11};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (15,{-14+3.2}) {12};
 \end{tikzpicture}
 ```
 
@@ -464,6 +593,184 @@ Quatres attributs différents.
 \setcard{(10,-14)}{2}{3}{3}{3}{0.25}
 \setcard{(15,-14)}{3}{3}{3}{2}{0.25}
 
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (0,{0+3.2}) {1};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (5,{0+3.2}) {2};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (10,{0+3.2}) {3};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (15,{0+3.2}) {4};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (0,{-7+3.2}) {5};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (5,{-7+3.2}) {6};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (10,{-7+3.2}) {7};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (15,{-7+3.2}) {8};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (0,{-14+3.2}) {9};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (5,{-14+3.2}) {10};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (10,{-14+3.2}) {11};
+\node[anchor=south, inner sep=0pt, font=\Large\bfseries] at (15,{-14+3.2}) {12};
+\end{tikzpicture}
+```
+
+:::
+
+
+## Deux cartes déterminent la troisième
+
+Pour chaque attribut, la troisième carte reprend la valeur commune ou prend la seule valeur restante.
+
+. . .
+
+::::: {.columns}
+
+:::: {.column width="33.33%"}
+
+::: {style="text-align: center;"}
+
+```{.tikz}
+%%| filename: troisieme-carte-unique-1
+%%| width: 58%
+
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{1}{1}{1}{1}
+\end{tikzpicture}
+```
+
+:::
+
+::::
+
+:::: {.column width="33.33%"}
+
+::: {style="text-align: center;"}
+
+```{.tikz}
+%%| filename: troisieme-carte-unique-2
+%%| width: 58%
+
+\begin{tikzpicture}
+\setcard{(0,0)}{2}{1}{1}{2}{1}
+\end{tikzpicture}
+```
+
+:::
+
+::::
+
+:::: {.column width="33.33%"}
+
+::: {.fragment style="text-align: center;"}
+
+```{.tikz}
+%%| filename: troisieme-carte-unique-3
+%%| width: 58%
+
+\begin{tikzpicture}
+\setcard{(0,0)}{3}{1}{1}{3}{1}
+\end{tikzpicture}
+```
+
+:::
+
+::::
+
+:::::
+
+. . .
+
+Dans cet exemple, elle garde la couleur des deux premières et prend la forme manquante.
+
+## Quand aucun SET n’apparaît
+
+Pour trouver tous les SET parmi les cartes visibles, on examine chaque paire et on vérifie si la carte qui la complète est aussi visible.
+
+. . .
+
+Si les 12 cartes visibles ne contiennent aucun SET, on en retourne 3 de plus, pour un total de 15. On répète l’opération par groupes de 3 tant qu’aucun SET n’apparaît.
+
+## Deux questions
+
+- Combien de cartes faut-il retourner pour garantir la présence d’un SET ?
+- Quelle est la probabilité que les 12 cartes de départ ne contiennent aucun SET ?
+
+##
+
+::: {style="text-align: center;"}
+
+```{.tikz}
+%%| filename: vingt-cartes-sans-set
+%%| width: 51%
+
+\begin{tikzpicture}
+\setcard{(0,0)}{3}{3}{2}{3}{1}
+\setcard{(5,0)}{1}{1}{1}{2}{1}
+\setcard{(10,0)}{2}{3}{2}{3}{1}
+\setcard{(15,0)}{2}{1}{3}{3}{1}
+\setcard{(20,0)}{2}{3}{3}{2}{1}
+
+\setcard{(0,-7)}{1}{1}{1}{3}{1}
+\setcard{(5,-7)}{1}{3}{3}{3}{1}
+\setcard{(10,-7)}{3}{1}{3}{3}{1}
+\setcard{(15,-7)}{2}{2}{2}{3}{1}
+\setcard{(20,-7)}{3}{2}{2}{3}{1}
+
+\setcard{(0,-14)}{1}{1}{2}{1}{1}
+\setcard{(5,-14)}{1}{2}{3}{3}{1}
+\setcard{(10,-14)}{3}{2}{3}{2}{1}
+\setcard{(15,-14)}{3}{3}{3}{2}{1}
+\setcard{(20,-14)}{2}{1}{2}{2}{1}
+
+\setcard{(0,-21)}{1}{1}{3}{1}{1}
+\setcard{(5,-21)}{2}{2}{3}{2}{1}
+\setcard{(10,-21)}{3}{1}{2}{2}{1}
+\setcard{(15,-21)}{1}{2}{2}{2}{1}
+\setcard{(20,-21)}{1}{3}{2}{2}{1}
+\end{tikzpicture}
+```
+
+:::
+
+::: {.notes}
+Cette grille de 20 cartes ne contient aucun SET.
+:::
+
+## 21 cartes garantissent un SET
+
+- La grille précédente montre que 20 cartes peuvent ne contenir aucun SET. 
+
+- **Toute collection de 21 cartes en contient au moins un.**
+
+- Giuseppe Pellegrino a établi ce résultat en 1971, avant l’invention du jeu, dans le cadre de la géométrie projective. 
+
+# Reconnaître des SETS {background-color="black" background-position="center"}
+
+## Des SET en ligne
+
+Gardons seulement les cartes **vertes et pleines**.
+
+- Dans une même ligne, les cartes ont la même forme.
+- Dans une même colonne, elles ont le même nombre de symboles.
+
+. . .
+
+Trois cartes alignées à l’horizontale, à la verticale ou en diagonale forment un SET.
+
+##
+
+::: {style="text-align: center;"}
+
+```{.tikz}
+%%| filename: grille-verte-pleine-set
+%%| width: 40%
+
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{3}{2}{1}{1}
+\setcard{(5,0)}{2}{3}{2}{1}{1}
+\setcard{(10,0)}{3}{3}{2}{1}{1}
+
+\setcard{(0,-7)}{1}{3}{2}{2}{1}
+\setcard{(5,-7)}{2}{3}{2}{2}{1}
+\setcard{(10,-7)}{3}{3}{2}{2}{1}
+
+\setcard{(0,-14)}{1}{3}{2}{3}{1}
+\setcard{(5,-14)}{2}{3}{2}{3}{1}
+\setcard{(10,-14)}{3}{3}{2}{3}{1}
 \end{tikzpicture}
 ```
 
