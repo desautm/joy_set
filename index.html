@@ -33,6 +33,7 @@
     }
   </style>
   <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
+  <link rel="stylesheet" href="css/f3-clock.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -124,6 +125,7 @@
       margin-right: 0; 
     }
   </style>
+  <script src="js/f3-clock.js" defer=""></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -422,7 +424,61 @@ Marc-André Désautels
 <div style="text-align: center;">
 <img data-src="index_files\mediabag\grille-verte-pleine-set.svg" style="width:40.0%">
 </div>
+</section>
+<section id="des-set-en-ligne-1" class="slide level2">
+<h2>Des SET en ligne</h2>
+<ul>
+<li class="fragment">De la même manière, si nous remplissons le plan en plaçant des copies de cette grille 3×3 les unes à côté des autres, nous voyons que chaque ensemble se trouve également sur une ligne.</li>
+<li class="fragment">Ceci nous suggère que nous pouvons interpréter les ensembles comme des lignes dans un contexte approprié.</li>
+</ul>
+</section>
+<section id="section-6" class="slide level2">
+<h2></h2>
+<div style="text-align: center;">
+<img data-src="index_files\mediabag\grille-verte-pleine-diagonale.svg" style="width:42.0%">
+</div>
+</section>
+<section id="le-corps-mathbbf_3" class="slide level2">
+<h2>Le corps <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝔽</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\mathbb{F}_3</annotation></semantics></math></h2>
+<ul>
+<li class="fragment"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝔽</mi><mn>3</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathbb{F}_3=\{0,1,2\}</annotation></semantics></math> est le <strong>corps à trois éléments</strong>.</li>
+<li class="fragment">On additionne et on multiplie en gardant le reste de la division par <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>.</li>
+</ul>
+<div class="fragment">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex"> 2 + 2 = 1</annotation></semantics></math></p>
+</div>
+<div class="fragment">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex"> 2 \times 2 =1 </annotation></semantics></math></p>
+<ul>
+<li class="fragment">Remarquons que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">2 = -1</annotation></semantics></math> dans <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝔽</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\mathbb{F}_3</annotation></semantics></math>.</li>
+</ul>
+</div>
+<div class="fragment">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1 + 2 = 0</annotation></semantics></math></p>
+</div>
+</section>
+<section id="arithmétique-dans-mathbbf_3" class="slide level2">
+<h2>Arithmétique dans <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝔽</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\mathbb{F}_3</annotation></semantics></math></h2>
+<div class="f3-clock" data-a="2" data-b="2" data-operation="+">
 
+</div>
+</section>
+<section id="représentation-vectorielle-dune-carte-set" class="slide level2">
+<h2>Représentation vectorielle d’une carte SET</h2>
+<div style="text-align: center;">
+<img data-src="index_files\mediabag\carte-set-vecteur.svg" style="width:84.0%" alt="Vecteur x égal à (x₁, x₂, x₃, x₄) dans F₃⁴.">
+</div>
+<div class="fragment">
+<div style="text-align: center; margin-top: -55px;">
+<img data-src="index_files\mediabag\carte-set-composantes.svg" style="width:84.0%" alt="x₁ est le nombre de symboles, x₂ le remplissage, x₃ la couleur et x₄ la forme.">
+</div>
+</div>
+<div class="fragment">
+<div style="text-align: center;">
+<img data-src="index_files\mediabag\carte-set-correspondance.svg" style="width:60.0%" alt="Pour 0, 1 et 2 respectivement, nombre 1, 2, 3 ; remplissage vide, hachuré, plein ; couleur rouge, verte, violette ; forme ovale, vague, losange.">
+</div>
+
+</div>
 </section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
@@ -444,7 +500,6 @@ Marc-André Désautels
   <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
   <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
   <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="index_files/libs/revealjs/plugin/math/math.js"></script>
   <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
   <script>
@@ -612,27 +667,9 @@ Marc-André Désautels
         // Factor of the display size that should remain empty around the content
         margin: 0.1,
 
-        math: {
-          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
-          config: 'TeX-AMS_HTML-full',
-          tex2jax: {
-            inlineMath: [['\\(','\\)']],
-            displayMath: [['\\[','\\]']],
-            balanceBraces: true,
-            processEscapes: false,
-            processRefs: true,
-            processEnvironments: true,
-            preview: 'TeX',
-            skipTags: ['script','noscript','style','textarea','pre','code'],
-            ignoreClass: 'tex2jax_ignore',
-            processClass: 'tex2jax_process'
-          },
-        },
-
         // reveal.js plugins
         plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
 
-          RevealMath,
           RevealNotes,
           RevealSearch,
           RevealZoom

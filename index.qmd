@@ -4,7 +4,15 @@ author: "Marc-André Désautels"
 format: 
   revealjs:
     incremental: true
+    css: css/f3-clock.css
+    include-in-header:
+      - text: |
+          <script src="js/f3-clock.js" defer></script>
+    html-math-method: mathml
     footer: "desautm.github.io/joy_set"
+resources:
+  - js/f3-clock.js
+  - css/f3-clock.css
 title-slide-attributes:
   data-background-color: "black"
 highlight-style: github
@@ -771,6 +779,170 @@ Trois cartes alignées à l’horizontale, à la verticale ou en diagonale forme
 \setcard{(0,-14)}{1}{3}{2}{3}{1}
 \setcard{(5,-14)}{2}{3}{2}{3}{1}
 \setcard{(10,-14)}{3}{3}{2}{3}{1}
+\end{tikzpicture}
+```
+
+:::
+
+## Des SET en ligne
+
+- De la même manière, si nous remplissons le plan en plaçant des copies de cette grille 3×3 les unes à côté des autres, nous voyons que chaque ensemble se trouve également sur une ligne.
+- Ceci nous suggère que nous pouvons interpréter les ensembles comme des lignes dans un contexte approprié.
+
+##
+
+::: {style="text-align: center;"}
+
+```{.tikz}
+%%| filename: grille-verte-pleine-diagonale
+%%| width: 42%
+
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{3}{2}{1}{0.25}
+\setcard{(5,0)}{2}{3}{2}{1}{1}
+\setcard{(10,0)}{3}{3}{2}{1}{0.25}
+\setcard{(15,0)}{1}{3}{2}{1}{0.25}
+
+\setcard{(0,-7)}{1}{3}{2}{2}{0.25}
+\setcard{(5,-7)}{2}{3}{2}{2}{0.25}
+\setcard{(10,-7)}{3}{3}{2}{2}{1}
+\setcard{(15,-7)}{1}{3}{2}{2}{0.25}
+
+\setcard{(0,-14)}{1}{3}{2}{3}{0.25}
+\setcard{(5,-14)}{2}{3}{2}{3}{0.25}
+\setcard{(10,-14)}{3}{3}{2}{3}{0.25}
+\setcard{(15,-14)}{1}{3}{2}{3}{1}
+
+\setcard{(0,-21)}{1}{3}{2}{1}{0.25}
+\setcard{(5,-21)}{2}{3}{2}{1}{0.25}
+\setcard{(10,-21)}{3}{3}{2}{1}{0.25}
+\setcard{(15,-21)}{1}{3}{2}{1}{0.25}
+\end{tikzpicture}
+```
+
+:::
+
+## Le corps $\mathbb{F}_3$
+
+- $\mathbb{F}_3=\{0,1,2\}$ est le **corps à trois éléments**.
+- On additionne et on multiplie en gardant le reste de la division par $3$.
+
+. . .
+
+$$ 2 + 2 = 1$$
+
+. . .
+
+$$ 2 \times 2 =1 $$
+
+- Remarquons que $2 = -1$ dans $\mathbb{F}_3$.
+
+. . .
+
+$$1 + 2 = 0$$
+
+## Arithmétique dans $\mathbb{F}_3$
+
+<div class="f3-clock" data-a="2" data-b="2" data-operation="+"></div>
+
+## Représentation vectorielle d'une carte SET
+
+::: {style="text-align: center;"}
+
+```{.tikz}
+%%| filename: carte-set-vecteur
+%%| width: 84%
+%%| alt: Vecteur x égal à (x₁, x₂, x₃, x₄) dans F₃⁴.
+%%| opt-additional-packages: \usepackage{amsfonts}
+
+\begin{tikzpicture}
+\path[use as bounding box] (0,-.65) rectangle (14,.65);
+\node[font=\Huge] at (1.1,0) {$\mathbf{x}=\bigl($};
+\node[font=\Huge,text=RoyalPurple] at (3,0) {$x_1$};
+\node[font=\Huge] at (4,0) {$,$};
+\node[font=\Huge,text=blue!70!black] at (5,0) {$x_2$};
+\node[font=\Huge] at (6,0) {$,$};
+\node[font=\Huge,text=Red!80!black] at (7,0) {$x_3$};
+\node[font=\Huge] at (8,0) {$,$};
+\node[font=\Huge,text=OliveGreen!80!black] at (9,0) {$x_4$};
+\node[font=\Huge] at (11.15,0) {$\bigr)\in\mathbb{F}_3^4$};
+\end{tikzpicture}
+```
+
+:::
+
+. . .
+
+::: {style="text-align: center; margin-top: -55px;"}
+
+```{.tikz}
+%%| filename: carte-set-composantes
+%%| width: 84%
+%%| alt: x₁ est le nombre de symboles, x₂ le remplissage, x₃ la couleur et x₄ la forme.
+
+\begin{tikzpicture}
+\path[use as bounding box] (0,-1.15) rectangle (14,.8);
+\foreach \position/\teinte/\caracteristique in {
+  3/RoyalPurple/Nombre,
+  5/blue!70!black/Remplissage,
+  7/Red!80!black/Couleur,
+  9/OliveGreen!80!black/Forme
+}{
+  \draw[->,thick,\teinte] (\position,.78) -- (\position,-.55);
+  \node[font=\large,text=\teinte] at (\position,-.88) {\caracteristique};
+}
+\end{tikzpicture}
+```
+
+:::
+
+. . .
+
+::: {style="text-align: center;"}
+
+```{.tikz}
+%%| filename: carte-set-correspondance
+%%| width: 60%
+%%| alt: Pour 0, 1 et 2 respectivement, nombre 1, 2, 3 ; remplissage vide, hachuré, plein ; couleur rouge, verte, violette ; forme ovale, vague, losange.
+
+\begin{tikzpicture}
+\draw[black!35] (0,0) rectangle (11,-4.7);
+\foreach \position in {3.5,6,8.5}
+  \draw[black!35] (\position,0) -- (\position,-4.7);
+\foreach \position in {-.7,-1.7,-2.7,-3.7}
+  \draw[black!35] (0,\position) -- (11,\position);
+
+\node[font=\bfseries,anchor=west] at (.2,-.35) {Caractéristique};
+\foreach \position/\valeur in {4.75/0,7.25/1,9.75/2}
+  \node[font=\large] at (\position,-.35) {$\valeur$};
+
+\node[anchor=west,text=RoyalPurple] at (.2,-1.2) {Nombre};
+\node[anchor=west,text=blue!70!black] at (.2,-2.2) {Remplissage};
+\node[anchor=west,text=Red!80!black] at (.2,-3.2) {Couleur};
+\node[anchor=west,text=OliveGreen!80!black] at (.2,-4.2) {Forme};
+
+% La version installée de \setsymbol omet l'opacité requise par setcards@symbols.
+% Échelle, position, nombre, remplissage, couleur et forme.
+\newcommand{\symboleTableau}[6]{%
+  \begin{scope}[shift={#2},scale=#1]
+    \csname setcards@symbols\endcsname{#3}{#4}{#5}{#6}{1}%
+  \end{scope}%
+}
+\symboleTableau{.19}{(4.75,-1.2)}{1}{3}{3}{2}
+\symboleTableau{.19}{(7.25,-1.2)}{2}{3}{3}{2}
+\symboleTableau{.19}{(9.75,-1.2)}{3}{3}{3}{2}
+
+\symboleTableau{.35}{(4.75,-2.2)}{1}{1}{3}{2}
+\symboleTableau{.35}{(7.25,-2.2)}{1}{2}{3}{2}
+\symboleTableau{.35}{(9.75,-2.2)}{1}{3}{3}{2}
+
+\symboleTableau{.35}{(4.75,-3.2)}{1}{3}{1}{2}
+\symboleTableau{.35}{(7.25,-3.2)}{1}{3}{2}{2}
+\symboleTableau{.35}{(9.75,-3.2)}{1}{3}{3}{2}
+
+\symboleTableau{.35}{(4.75,-4.2)}{1}{3}{3}{2}
+\symboleTableau{.35}{(7.25,-4.2)}{1}{3}{3}{3}
+\symboleTableau{.35}{(9.75,-4.2)}{1}{3}{3}{1}
 \end{tikzpicture}
 ```
 

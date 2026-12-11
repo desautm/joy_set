@@ -1,0 +1,190 @@
+.f3-clock {
+    --f3-blue: #2563eb;
+    --f3-green: #16a34a;
+    --f3-gray: #888888;
+    --f3-background: color-mix(in srgb, currentColor 6%, transparent);
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    margin-inline: auto;
+    color-scheme: light dark;
+    font-size: 0.58em;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.reveal.has-light-background .f3-clock,
+.reveal .has-light-background .f3-clock {
+    color-scheme: light;
+}
+
+.reveal.has-dark-background .f3-clock,
+.reveal .has-dark-background .f3-clock {
+    color-scheme: dark;
+}
+
+.f3-clock .f3-expression,
+.f3-clock .f3-actions,
+.f3-clock .f3-progress {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.48em;
+}
+
+.f3-clock .f3-expression {
+    font-size: 1.45em;
+    font-weight: 600;
+}
+
+.f3-clock .f3-answer {
+    min-width: 1ch;
+}
+
+.f3-clock button,
+.f3-clock select {
+    color: inherit;
+    background: var(--f3-background);
+    border: 1px solid #888;
+    border-radius: 0.32em;
+    padding: 0.16em 0.52em;
+    min-height: 1.58em;
+    font: inherit;
+}
+
+.f3-clock select option {
+    background: Canvas;
+    color: CanvasText;
+}
+
+.f3-clock .f3-operators {
+    display: flex;
+}
+
+.f3-clock .f3-operators button:first-child {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+
+.f3-clock .f3-operators button:last-child {
+    margin-inline-start: -1px;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+}
+
+.f3-clock .f3-operators button[aria-pressed="true"] {
+    position: relative;
+    color: white;
+    background: var(--f3-blue);
+    border-color: var(--f3-blue);
+}
+
+.f3-clock :is(button, select):enabled {
+    cursor: pointer;
+}
+
+.f3-clock :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.f3-clock :disabled {
+    opacity: 0.55;
+}
+
+.f3-clock svg {
+    display: block;
+    width: clamp(260px, 45cqh, 340px);
+    max-width: 100%;
+    height: auto;
+}
+
+.f3-clock .f3-ring {
+    fill: none;
+    stroke: var(--f3-gray);
+    stroke-opacity: 0.4;
+    stroke-width: 2;
+}
+
+.f3-clock .f3-hand {
+    stroke: var(--f3-blue);
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+
+.f3-clock .f3-hub {
+    fill: var(--f3-blue);
+}
+
+.f3-clock .f3-arcs path {
+    fill: none;
+    stroke: var(--f3-green);
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+.f3-clock .f3-marker circle {
+    fill: var(--f3-gray);
+    fill-opacity: 0.12;
+    stroke: var(--f3-gray);
+    stroke-opacity: 0.38;
+    stroke-width: 2;
+}
+
+.f3-clock .f3-marker text {
+    fill: currentColor;
+    font-size: 25px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+.f3-clock .f3-current circle {
+    fill: var(--f3-blue);
+    fill-opacity: 1;
+    stroke: none;
+}
+
+.f3-clock .f3-current text {
+    fill: #fff;
+}
+
+.f3-clock .f3-direction {
+    font-weight: 600;
+}
+
+.f3-clock .f3-progress {
+    column-gap: 1.15em;
+    font-variant-numeric: tabular-nums;
+}
+
+.f3-clock .f3-route {
+    font-size: 0.86em;
+}
+
+.f3-clock .f3-result {
+    display: grid;
+    gap: 2px;
+    min-inline-size: 12em;
+    padding: 0.16em 0.7em;
+    border-radius: 0.35em;
+    background: rgb(136 136 136 / 12%);
+    font-size: 1.17em;
+}
+
+.f3-clock .f3-result[hidden] {
+    visibility: hidden;
+}
+
+.f3-clock .f3-result > :last-child {
+    font-size: 0.8em;
+}
+
+.f3-clock .f3-result math {
+    min-inline-size: 4ch;
+}
+
+.f3-clock .f3-result msub mi {
+    font-family: math, serif;
+}
