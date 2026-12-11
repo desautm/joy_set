@@ -1,18 +1,30 @@
 ---
-title: "The Joy of Set"
+title: "Jamais deux sans trois"
+subtitle: "Les mathématiques cachées du jeu SET"
 author: "Marc-André Désautels"
 format: 
   revealjs:
     incremental: true
-    css: css/f3-clock.css
+    css:
+      - css/f3-clock.css
+      - css/title-slide.css
+      - css/repartition-set.css
+      - css/simulation-set.css
     include-in-header:
       - text: |
           <script src="js/f3-clock.js" defer></script>
+          <script src="js/plotly.min.js" defer></script>
+          <script src="js/simulation-set.js" defer></script>
     html-math-method: mathml
     footer: "desautm.github.io/joy_set"
 resources:
   - js/f3-clock.js
+  - js/plotly.min.js
+  - js/simulation-set.js
+  - data/*.csv
+  - data/statistiques.json
   - css/f3-clock.css
+  - images/trois-cartes-set.svg
 title-slide-attributes:
   data-background-color: "black"
 highlight-style: github
@@ -618,8 +630,262 @@ Quatre attributs différents.
 
 :::
 
+# Combinatoire {background-color="black" background-position="middle"}
 
-## Deux cartes déterminent la troisième
+## Combien de cartes dans le jeu ?
+
+- Chacun des quatre attributs peut prendre trois valeurs.
+- À chaque combinaison correspond une unique carte.
+- Le jeu contient donc **$3^4=81$ cartes**.
+
+## Comment compléter un SET ?
+
+- Deux cartes distinctes déterminent une unique troisième carte.
+- Si les deux cartes ont la même couleur, la troisième garde cette couleur.
+- Si elles ont des formes différentes, la troisième prend la forme manquante.
+
+## Quelle est la troisième carte ?
+
+::::: {.columns style="display: flex; text-align: center;"}
+
+::: {.column width="33.33%"}
+```{.tikz}
+%%| filename: combinatoire-premiere-carte
+%%| width: 78%
+\begin{tikzpicture}
+\setcard{(0,0)}{2}{2}{1}{1}{white}
+\end{tikzpicture}
+```
+:::
+
+::: {.column width="33.33%"}
+```{.tikz}
+%%| filename: combinatoire-deuxieme-carte
+%%| width: 78%
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{2}{1}{2}{white}
+\end{tikzpicture}
+```
+:::
+
+:::: {.column width="33.33%"}
+
+::: {.r-stack}
+
+::: {.fragment .fade-out fragment-index="0" style="width: 100%;"}
+```{.tikz}
+%%| filename: combinatoire-carte-manquante
+%%| width: 78%
+\begin{tikzpicture}
+\draw[line width=5pt,black!30,rounded corners,fill=white]
+  (-2,-3) rectangle (2,3);
+\node[font=\Huge] at (0,0) {?};
+\end{tikzpicture}
+```
+:::
+
+::: {.fragment fragment-index="0" style="width: 100%;"}
+```{.tikz}
+%%| filename: combinatoire-carte-complementaire
+%%| width: 78%
+\begin{tikzpicture}
+\setcard{(0,0)}{3}{2}{1}{3}{white}
+\end{tikzpicture}
+```
+:::
+
+:::
+
+::::
+
+:::::
+
+## Combien de SET dans un jeu de 81 cartes ?
+
+- On peut choisir les deux premières cartes, dans l’ordre, de $81\times80$ façons.
+- Chaque paire ordonnée détermine un SET.
+- Chaque SET est compté $3!=6$ fois, une fois par permutation de ses cartes.
+
+. . .
+
+$$\frac{81\times80}{3!}=1\,080\text{ SET}.$$
+
+## Combien de SET de chaque sorte ?
+
+Soit $d$ le nombre d’attributs dont la valeur est commune aux trois cartes du SET. Les cartes étant distinctes, $d\in\{0,1,2,3\}$.
+
+::: {.incremental}
+1. Choisir la première carte parmi les $81$ cartes du jeu.
+2. Choisir les $d$ attributs à conserver, de $\binom{4}{d}$ façons.
+3. Pour chacun des $4-d$ autres attributs, choisir l’une des deux autres valeurs, de $2^{4-d}$ façons au total.
+:::
+
+. . .
+
+La troisième carte est déterminée. Chaque SET est compté $3!$ fois.
+
+## Répartition des SET par type
+
+Pour $d$ attributs identiques, le nombre de SET est $\frac{81\binom{4}{d}\,2^{4-d}}{3!}.$
+
+. . .
+
+::: {.repartition-set}
+
+| Attributs identiques | Nombre de SET | Probabilité |
+|:---------------------:|:--------------:|:----------------------------------------:|
+| $0$                  | $\dfrac{81\binom{4}{0}\,2^{4-0}}{3!} = 216$         | $20\,\%$                                |
+| $1$                  | $\dfrac{81\binom{4}{1}\,2^{4-1}}{3!} = 432$         | $40\,\%$                                |
+| $2$                  | $\dfrac{81\binom{4}{2}\,2^{4-2}}{3!} = 324$         | $30\,\%$                                |
+| $3$                  | $\dfrac{81\binom{4}{3}\,2^{4-3}}{3!} = 108$         | $10\,\%$                                |
+| **Total**            | **$1\,080$**  | **$100\,\%$**                           |
+
+:::
+
+## Quelle est la probabilité de piger un SET ?
+
+- On pige deux cartes sans remise.
+- Parmi les $81-2=79$ cartes restantes, une seule complète le SET.
+- En pigeant la troisième carte au hasard, on obtient un SET avec une probabilité de $\dfrac{1}{79}$.
+
+## Combien de SET dans les 12 premières cartes ?
+
+- Parmi les $12$ premières cartes d’un paquet mélangé au hasard, il y a $\binom{12}{3}=220$ triplets de positions.
+- Les cartes à chacun de ces triplets forment un SET avec une probabilité de $\dfrac{1}{79}$.
+- Par linéarité de l’espérance, on obtient en moyenne $\dfrac{220}{79}\approx 2{,}78$ SET.
+
+. . .
+
+Si la table ne contient aucun SET, on révèle trois cartes de plus. On répète l’opération tant qu’aucun SET n’apparaît.
+
+## Combien de SET dans les $n$ premières cartes ?
+
+Dans un paquet mélangé au hasard, chacun des $\binom{n}{3}$ triplets de positions donne un SET avec une probabilité de $\dfrac{1}{79}$.
+
+. . .
+
+Par linéarité de l’espérance, le nombre $X_n$ de SET parmi ces cartes vérifie
+
+$$\mathbb{E}[X_n]=\frac{1}{79}\binom{n}{3},\qquad 3\le n\le81.$$
+
+## L’espérance selon le nombre de cartes
+
+::: {style="text-align: center;"}
+```{.tikz}
+%%| filename: combinatoire-esperance-nombre-set
+%%| width: 75%
+\begin{tikzpicture}[x=0.47cm,y=0.21cm,font=\small]
+\foreach \y in {5,10,15,20}{
+  \draw[gray!25] (3,\y) -- (22,\y);
+}
+\draw[->] (3,0) -- (22.8,0);
+\draw[->] (3,0) -- (3,21.5);
+\foreach \n in {4,6,...,22}{
+  \draw (\n,0) -- ++(0,-0.35) node[below] {\n};
+}
+\foreach \y in {0,5,...,20}{
+  \draw (3,\y) -- ++(-0.15,0) node[left] {\y};
+}
+\node[below] at (12.5,-2.6) {Nombre de cartes sur la table};
+\node[rotate=90] at (0.5,10) {Espérance du nombre de SET};
+\foreach \n in {3,...,22}{
+  \pgfmathsetmacro{\esperance}{\n*(\n-1)*(\n-2)/(6*79)}
+  \fill[blue!75!black] (\n,\esperance) circle[radius=1.8pt];
+}
+\end{tikzpicture}
+```
+:::
+
+# Simulations probabilistes {background-color="black" background-position="middle"}
+
+::: {style="color: #d2d2d2;"}
+[—]{data-stat-set="essais"} essais par simulation
+:::
+
+## Combien de SET parmi 12 cartes ?
+
+On tire 12 cartes sans remise et on compte tous les SET présents.
+
+```{=html}
+<div class="distribution-set" data-csv="data/configuration_initiale.csv" data-axe="Nombre de SET" aria-label="Distribution du nombre de SET parmi 12 cartes"></div>
+```
+
+## Espérance théorique et moyenne simulée
+
+Pour 12 cartes, l’espérance théorique est $\dfrac{1}{79}\cdot \binom{12}{3} \approx$ **[—]{data-stat-set="theorie"}**.
+
+. . .
+
+Sur [—]{data-stat-set="essais"} d'essais, la moyenne simulée est **[—]{data-stat-set="moyenne"}** SET.
+
+## Quelle est la probabilité de ne voir aucun SET ?
+
+Sur [—]{data-stat-set="essais"} d'essais, **[—]{data-stat-set="zero"}** ne contiennent aucun SET.
+
+. . .
+
+Dans ce cas, on ajoute trois cartes et on cherche à nouveau.
+
+## À vous de simuler {#simuler-configurations-set}
+
+Chaque essai tire 12 cartes sans remise. Les lots d’essais s’additionnent.
+
+```{=html}
+<div class="simulation-set">
+  <div class="commandes" role="group" aria-label="Commandes de simulation">
+    <button type="button" data-essais="100">100 essais</button>
+    <button type="button" data-essais="1000">1 000 essais</button>
+    <button type="button" data-essais="10000">10 000 essais</button>
+    <button type="button" data-reinitialiser>Réinitialiser</button>
+  </div>
+  <dl class="mesures" aria-live="polite">
+    <div><dt>Essais cumulés</dt><dd data-simulation="essais">0</dd></div>
+    <div><dt>Moyenne de SET</dt><dd data-simulation="moyenne">—</dd></div>
+    <div><dt>Sans SET</dt><dd data-simulation="zero">—</dd></div>
+    <div><dt>Espérance théorique</dt><dd data-simulation="theorie">—</dd></div>
+  </dl>
+  <svg viewBox="0 0 930 275" role="img" aria-label="Diagramme à bâtons des fréquences simulées"></svg>
+  <div class="reference">Pointillé orange · espérance théorique</div>
+</div>
+```
+
+## Combien de cartes restent à la fin ?
+
+À chaque tour, on choisit uniformément un SET parmi ceux qui sont sur la table.
+
+```{=html}
+<div class="distribution-set" data-csv="data/fin_de_partie.csv" data-axe="Cartes restantes" aria-label="Distribution des cartes restantes à la fin d’une partie"></div>
+```
+
+## Résultats en fin de partie
+
+```{=html}
+<div class="repartition-set">
+  <table class="tableau-fin-set" data-csv="data/fin_de_partie.csv" aria-label="Effectifs et probabilités selon le nombre de cartes restantes">
+    <thead>
+      <tr>
+        <th scope="col">Cartes restantes</th>
+        <th scope="col">Effectif</th>
+        <th scope="col">Probabilité</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="3">Chargement des résultats…</td></tr>
+    </tbody>
+  </table>
+</div>
+```
+
+## Peut-il rester exactement trois cartes?
+
+On part de 81 cartes et on retire toujours les cartes par groupes de trois.
+
+. . .
+
+**Pourquoi trois cartes restantes ne peuvent-elles jamais marquer la fin d’une partie ?**
+
+
+<!-- ## Deux cartes déterminent la troisième
 
 Pour chaque attribut, la troisième carte reprend la valeur commune ou prend la seule valeur restante.
 
@@ -690,7 +956,7 @@ Pour trouver tous les SET parmi les cartes visibles, on examine chaque paire et 
 
 . . .
 
-Si les 12 cartes visibles ne contiennent aucun SET, on en retourne 3 de plus, pour un total de 15. On répète l’opération par groupes de 3 tant qu’aucun SET n’apparaît.
+Si les 12 cartes visibles ne contiennent aucun SET, on en retourne 3 de plus, pour un total de 15. On répète l’opération par groupes de 3 tant qu’aucun SET n’apparaît. -->
 
 ## Deux questions
 
@@ -822,6 +1088,258 @@ Trois cartes alignées à l’horizontale, à la verticale ou en diagonale forme
 
 :::
 
+## Des SET en ligne
+
+::::: {.r-stack style="text-align: center;"}
+
+::: {.fragment .fade-out fragment-index="0" style="width: 100%;"}
+```{.tikz}
+%%| filename: completer-grille-set-etape-1
+%%| width: 34%
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{3}{1}{2}{white}
+\setcard{(5,0)}{2}{2}{2}{1}{white}
+\draw[shift={(10,0)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\setcard{(0,-7)}{1}{2}{3}{3}{white}
+\draw[shift={(5,-7)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\draw[shift={(10,-7)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\draw[shift={(0,-14)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\draw[shift={(5,-14)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\draw[shift={(10,-14)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\end{tikzpicture}
+```
+:::
+
+:::: {.fragment fragment-index="0" style="width: 100%;"}
+::: {.fragment .fade-out fragment-index="1"}
+```{.tikz}
+%%| filename: completer-grille-set-etape-2
+%%| width: 34%
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{3}{1}{2}{white}
+\setcard{(5,0)}{2}{2}{2}{1}{white}
+\setcard{(10,0)}{3}{1}{3}{3}{white}
+\setcard{(0,-7)}{1}{2}{3}{3}{white}
+\draw[shift={(5,-7)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\draw[shift={(10,-7)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\draw[shift={(0,-14)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\draw[shift={(5,-14)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\draw[shift={(10,-14)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\end{tikzpicture}
+```
+:::
+::::
+
+:::: {.fragment fragment-index="1" style="width: 100%;"}
+::: {.fragment .fade-out fragment-index="2"}
+```{.tikz}
+%%| filename: completer-grille-set-etape-3
+%%| width: 34%
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{3}{1}{2}{white}
+\setcard{(5,0)}{2}{2}{2}{1}{white}
+\setcard{(10,0)}{3}{1}{3}{3}{white}
+\setcard{(0,-7)}{1}{2}{3}{3}{white}
+\draw[shift={(5,-7)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\draw[shift={(10,-7)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\setcard{(0,-14)}{1}{1}{2}{1}{white}
+\draw[shift={(5,-14)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\draw[shift={(10,-14)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\end{tikzpicture}
+```
+:::
+::::
+
+:::: {.fragment fragment-index="2" style="width: 100%;"}
+::: {.fragment .fade-out fragment-index="3"}
+```{.tikz}
+%%| filename: completer-grille-set-etape-4
+%%| width: 34%
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{3}{1}{2}{white}
+\setcard{(5,0)}{2}{2}{2}{1}{white}
+\setcard{(10,0)}{3}{1}{3}{3}{white}
+\setcard{(0,-7)}{1}{2}{3}{3}{white}
+\setcard{(5,-7)}{2}{1}{1}{2}{white}
+\draw[shift={(10,-7)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\setcard{(0,-14)}{1}{1}{2}{1}{white}
+\draw[shift={(5,-14)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\draw[shift={(10,-14)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\end{tikzpicture}
+```
+:::
+::::
+
+:::: {.fragment fragment-index="3" style="width: 100%;"}
+::: {.fragment .fade-out fragment-index="4"}
+```{.tikz}
+%%| filename: completer-grille-set-etape-5
+%%| width: 34%
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{3}{1}{2}{white}
+\setcard{(5,0)}{2}{2}{2}{1}{white}
+\setcard{(10,0)}{3}{1}{3}{3}{white}
+\setcard{(0,-7)}{1}{2}{3}{3}{white}
+\setcard{(5,-7)}{2}{1}{1}{2}{white}
+\setcard{(10,-7)}{3}{3}{2}{1}{white}
+\setcard{(0,-14)}{1}{1}{2}{1}{white}
+\draw[shift={(5,-14)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\draw[shift={(10,-14)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\end{tikzpicture}
+```
+:::
+::::
+
+:::: {.fragment fragment-index="4" style="width: 100%;"}
+::: {.fragment .fade-out fragment-index="5"}
+```{.tikz}
+%%| filename: completer-grille-set-etape-6
+%%| width: 34%
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{3}{1}{2}{white}
+\setcard{(5,0)}{2}{2}{2}{1}{white}
+\setcard{(10,0)}{3}{1}{3}{3}{white}
+\setcard{(0,-7)}{1}{2}{3}{3}{white}
+\setcard{(5,-7)}{2}{1}{1}{2}{white}
+\setcard{(10,-7)}{3}{3}{2}{1}{white}
+\setcard{(0,-14)}{1}{1}{2}{1}{white}
+\setcard{(5,-14)}{2}{3}{3}{3}{white}
+\draw[shift={(10,-14)},line width=5pt,black!30,rounded corners,fill=white] (-2,-3) rectangle (2,3);
+\end{tikzpicture}
+```
+:::
+::::
+
+::: {.fragment fragment-index="5" style="width: 100%;"}
+```{.tikz}
+%%| filename: completer-grille-set-etape-7
+%%| width: 34%
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{3}{1}{2}{white}
+\setcard{(5,0)}{2}{2}{2}{1}{white}
+\setcard{(10,0)}{3}{1}{3}{3}{white}
+\setcard{(0,-7)}{1}{2}{3}{3}{white}
+\setcard{(5,-7)}{2}{1}{1}{2}{white}
+\setcard{(10,-7)}{3}{3}{2}{1}{white}
+\setcard{(0,-14)}{1}{1}{2}{1}{white}
+\setcard{(5,-14)}{2}{3}{3}{3}{white}
+\setcard{(10,-14)}{3}{2}{1}{2}{white}
+\end{tikzpicture}
+```
+:::
+
+:::::
+
+## Des SET en ligne
+
+::::: {.r-stack style="text-align: center;"}
+
+::: {.fragment .fade-out fragment-index="0" style="width: 100%;"}
+```{.tikz}
+%%| filename: completer-set-grille-prolongee
+%%| width: 32%
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{3}{1}{2}{white}
+\setcard{(5,0)}{2}{2}{2}{1}{white}
+\setcard{(10,0)}{3}{1}{3}{3}{white}
+\setcard{(15,0)}{1}{3}{1}{2}{white}
+\setcard{(0,-7)}{1}{2}{3}{3}{white}
+\setcard{(5,-7)}{2}{1}{1}{2}{white}
+\setcard{(10,-7)}{3}{3}{2}{1}{white}
+\setcard{(15,-7)}{1}{2}{3}{3}{white}
+\setcard{(0,-14)}{1}{1}{2}{1}{white}
+\setcard{(5,-14)}{2}{3}{3}{3}{white}
+\setcard{(10,-14)}{3}{2}{1}{2}{white}
+\setcard{(15,-14)}{1}{1}{2}{1}{white}
+\setcard{(0,-21)}{1}{3}{1}{2}{white}
+\setcard{(5,-21)}{2}{2}{2}{1}{white}
+\setcard{(10,-21)}{3}{1}{3}{3}{white}
+\setcard{(15,-21)}{1}{3}{1}{2}{white}
+\end{tikzpicture}
+```
+:::
+
+:::: {.fragment fragment-index="0" style="width: 100%;"}
+::: {.fragment .fade-out fragment-index="1"}
+```{.tikz}
+%%| filename: completer-set-diagonale-prolongee
+%%| width: 32%
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{3}{1}{2}{white}
+\setcard{(5,0)}{2}{2}{2}{1}{yellow!50}
+\setcard{(10,0)}{3}{1}{3}{3}{white}
+\setcard{(15,0)}{1}{3}{1}{2}{white}
+\setcard{(0,-7)}{1}{2}{3}{3}{white}
+\setcard{(5,-7)}{2}{1}{1}{2}{white}
+\setcard{(10,-7)}{3}{3}{2}{1}{yellow!50}
+\setcard{(15,-7)}{1}{2}{3}{3}{white}
+\setcard{(0,-14)}{1}{1}{2}{1}{white}
+\setcard{(5,-14)}{2}{3}{3}{3}{white}
+\setcard{(10,-14)}{3}{2}{1}{2}{white}
+\setcard{(15,-14)}{1}{1}{2}{1}{yellow!50}
+\setcard{(0,-21)}{1}{3}{1}{2}{white}
+\setcard{(5,-21)}{2}{2}{2}{1}{white}
+\setcard{(10,-21)}{3}{1}{3}{3}{white}
+\setcard{(15,-21)}{1}{3}{1}{2}{white}
+\end{tikzpicture}
+```
+:::
+::::
+
+:::: {.fragment fragment-index="1" style="width: 100%;"}
+::: {.fragment .fade-out fragment-index="2"}
+```{.tikz}
+%%| filename: completer-set-colonne-prolongee
+%%| width: 32%
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{3}{1}{2}{white}
+\setcard{(5,0)}{2}{2}{2}{1}{white}
+\setcard{(10,0)}{3}{1}{3}{3}{white}
+\setcard{(15,0)}{1}{3}{1}{2}{white}
+\setcard{(0,-7)}{1}{2}{3}{3}{white}
+\setcard{(5,-7)}{2}{1}{1}{2}{white}
+\setcard{(10,-7)}{3}{3}{2}{1}{yellow!50}
+\setcard{(15,-7)}{1}{2}{3}{3}{white}
+\setcard{(0,-14)}{1}{1}{2}{1}{white}
+\setcard{(5,-14)}{2}{3}{3}{3}{white}
+\setcard{(10,-14)}{3}{2}{1}{2}{yellow!50}
+\setcard{(15,-14)}{1}{1}{2}{1}{white}
+\setcard{(0,-21)}{1}{3}{1}{2}{white}
+\setcard{(5,-21)}{2}{2}{2}{1}{white}
+\setcard{(10,-21)}{3}{1}{3}{3}{yellow!50}
+\setcard{(15,-21)}{1}{3}{1}{2}{white}
+\end{tikzpicture}
+```
+:::
+::::
+
+::: {.fragment fragment-index="2" style="width: 100%;"}
+```{.tikz}
+%%| filename: completer-set-diagonale-coin
+%%| width: 32%
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{3}{1}{2}{white}
+\setcard{(5,0)}{2}{2}{2}{1}{white}
+\setcard{(10,0)}{3}{1}{3}{3}{white}
+\setcard{(15,0)}{1}{3}{1}{2}{white}
+\setcard{(0,-7)}{1}{2}{3}{3}{white}
+\setcard{(5,-7)}{2}{1}{1}{2}{yellow!50}
+\setcard{(10,-7)}{3}{3}{2}{1}{white}
+\setcard{(15,-7)}{1}{2}{3}{3}{white}
+\setcard{(0,-14)}{1}{1}{2}{1}{white}
+\setcard{(5,-14)}{2}{3}{3}{3}{white}
+\setcard{(10,-14)}{3}{2}{1}{2}{yellow!50}
+\setcard{(15,-14)}{1}{1}{2}{1}{white}
+\setcard{(0,-21)}{1}{3}{1}{2}{white}
+\setcard{(5,-21)}{2}{2}{2}{1}{white}
+\setcard{(10,-21)}{3}{1}{3}{3}{white}
+\setcard{(15,-21)}{1}{3}{1}{2}{yellow!50}
+\end{tikzpicture}
+```
+:::
+
+:::::
+
 ## Le corps $\mathbb{F}_3$
 
 - $\mathbb{F}_3=\{0,1,2\}$ est le **corps à trois éléments**.
@@ -947,3 +1465,128 @@ $$1 + 2 = 0$$
 ```
 
 :::
+
+## L'espace vectoriel $\mathbb{F}_3^4$
+
+Nous pouvons représenter chaque carte par un vecteur à quatre composantes dans $\mathbb{F}_3^4$.
+
+- Remarquons qu'additionner un élément de $\mathbb{F}_3$ à lui-même trois fois donne $0$.
+- $x+x+x = 0$ pour tout $x\in\mathbb{F}_3$.
+- De la même manière, additionner trois éléments distincts de $\mathbb{F}_3$ donne aussi $0$.
+- $0+1+2 = 0$.
+
+## L'espace vectoriel $\mathbb{F}_3^4$
+
+- Trois éléments de $\mathbb{F}_3$ qui sont tous identiques ou tous différents ont pour somme $0$.
+- Au contraire, si $x$ et $y$ sont des éléments distincts de $\mathbb{F}_3$, alors:
+
+. . .
+
+$$x+y+y=x+2y=x-y\neq 0.$$
+
+. . .
+
+> Les cartes $c_1$, $c_2$ et $c_3$ dans $\mathbb{F}_3^4$ forment un SET si et seulement si $c_1+c_2+c_3=0$.
+
+## Une interprétation géométrique des SET
+
+Soit deux cartes distinctes $c_1,c_2\in\mathbb{F}_3^4$. La droite passant par ces deux points est donnée par
+
+$$
+\mathcal{D}=\left\{c_1+\lambda(c_2-c_1)\mid\lambda\in\mathbb{F}_3\right\}.
+$$
+
+:::::: {.columns style="align-items: center;"}
+
+::::: {.column width="60%"}
+
+::: {.fragment fragment-index="1"}
+Puisque $\mathbb{F}_3=\{0,1,2\}$ et que $c_2-c_1\ne 0$, la droite contient exactement trois points.
+
+::: {.nonincremental}
+- Pour $\lambda=0$, on obtient $c_1$.
+- Pour $\lambda=1$, on obtient $c_2$.
+- Pour $\lambda=2$, on obtient $c_3=c_1+2(c_2-c_1)$.
+:::
+:::
+
+::: {.fragment fragment-index="2"}
+Dans $\mathbb{F}_3$, on a $2=-1$. Ainsi,
+$$
+\begin{align*}
+c_3 &= c_1+2(c_2-c_1)\\
+    &= 2c_2-c_1\\
+    &= -c_2-c_1.
+\end{align*}
+$$
+:::
+
+::: {.fragment fragment-index="3"}
+$$
+c_3=-c_1-c_2\quad\Longleftrightarrow\quad c_1+c_2+c_3=0.
+$$
+
+Ainsi, trois cartes distinctes forment un SET si et seulement si leurs points appartiennent à une même droite affine.
+:::
+
+:::::
+
+::::: {.column width="40%"}
+
+::: {.fragment fragment-index="0"}
+```{.tikz}
+%%| filename: fig-droite-affine-set-f3
+%%| width: 95%
+\begin{tikzpicture}[font=\large]
+\coordinate (C1) at (0,0);
+\coordinate (C2) at (2.3,0.85);
+\coordinate (C3) at (4.6,1.7);
+
+\draw[gray!65] (C1) -- (C3);
+\draw[->, thick, green!50!black]
+  ([yshift=13pt]C1) -- node[above, sloped] {$c_2-c_1$} ([yshift=13pt]C2);
+\draw[->, thick, blue!75!black]
+  ([yshift=35pt]C1) -- node[above, sloped] {$2(c_2-c_1)$} ([yshift=35pt]C3);
+
+\foreach \i/\valeur in {1/0,2/1,3/2}{
+  \fill[blue!75!black] (C\i) circle[radius=2pt];
+  \node[above=2pt] at (C\i) {$c_{\i}$};
+  \node[below=3pt] at (C\i) {$\lambda=\valeur$};
+}
+\end{tikzpicture}
+```
+:::
+
+:::::
+
+::::::
+
+::: {.fragment fragment-index="4" style="border: 1.5px solid currentColor; padding: 0.3em 0.5em; text-align: center; font-size: 1.08em;"}
+**Les SET correspondent exactement aux droites affines de $\mathbb{F}_3^4$.**
+:::
+
+
+# La géométrie de $\mathbb{F}_3^d$ {background-color="black" background-position="middle"}
+
+## La géométrie de $\mathbb{F}_3^d$
+
+
+
+
+
+
+
+
+
+
+## Un invariant dans $\mathbb{F}_3^4$
+
+Chaque coordonnée prend les valeurs $0$, $1$ et $2$ exactement $27$ fois. La somme des 81 cartes est donc nulle.
+
+. . .
+
+Retirer un SET conserve la somme des cartes qui n’ont pas été retirées, puisque $c_1+c_2+c_3=0$ pour chaque SET.
+
+. . .
+
+S’il reste exactement trois cartes, leur somme est nulle. Elles sont distinctes et forment donc un SET. **La partie continue.**

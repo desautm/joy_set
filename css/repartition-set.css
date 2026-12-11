@@ -1,0 +1,32 @@
+.reveal .repartition-set table {
+  width: 92%;
+  margin: 24px auto 0;
+  color: #172936;
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+.reveal .repartition-set th,
+.reveal .repartition-set td {
+  padding: 10px 20px;
+  border-bottom: 1px solid #dbe5ec;
+}
+
+.reveal .repartition-set thead th {
+  color: #fff;
+  background: #23465e;
+  font-weight: 600;
+}
+
+.reveal .repartition-set tbody tr:nth-child(odd) {
+  background: #f0f5f8;
+}
+
+.reveal .repartition-set tbody tr:last-child {
+  background: #e1edf4;
+}
+
+.reveal .repartition-set tbody tr:last-child td {
+  border-top: 2px solid #587c94;
+  border-bottom: 0;
+}

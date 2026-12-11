@@ -4,3 +4,4 @@ _quarto.yml
 /.quarto/
 **/*.quarto_ipynb
 AGENTS.md
+/simulations/__pycache__/

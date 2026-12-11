@@ -1,0 +1,14 @@
+{
+  "graine": 2027,
+  "configuration_initiale": {
+    "essais": 1000000,
+    "esperance_simulee": 2.783769,
+    "probabilite_zero": 0.032619,
+    "esperance_theorique": 2.7848101265822787
+  },
+  "fin_de_partie": {
+    "essais": 1000000,
+    "esperance_simulee": 7.710507,
+    "probabilite_zero": 0.01234
+  }
+}

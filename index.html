@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.9.36">
 
   <meta name="author" content="Marc-André Désautels">
-  <title>The Joy of Set</title>
+  <title>Jamais deux sans trois</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -34,6 +34,9 @@
   </style>
   <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
   <link rel="stylesheet" href="css/f3-clock.css">
+  <link rel="stylesheet" href="css/title-slide.css">
+  <link rel="stylesheet" href="css/repartition-set.css">
+  <link rel="stylesheet" href="css/simulation-set.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -126,13 +129,16 @@
     }
   </style>
   <script src="js/f3-clock.js" defer=""></script>
+  <script src="js/plotly.min.js" defer=""></script>
+  <script src="js/simulation-set.js" defer=""></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
 <section id="title-slide" data-background-color="black" class="quarto-title-block center">
-  <h1 class="title">The Joy of Set</h1>
+  <h1 class="title">Jamais deux sans trois</h1>
+  <p class="subtitle">Les mathématiques cachées du jeu SET</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -338,35 +344,300 @@ Marc-André Désautels
 <div style="text-align: center;">
 <img data-src="index_files\mediabag\douzes-cartes-combien-de-sets-deuxieme-set.svg" style="width:55.0%">
 </div>
+</section></section>
+<section>
+<section id="combinatoire" class="title-slide slide level1 center" data-background-color="black" data-background-position="middle">
+<h1>Combinatoire</h1>
+
 </section>
-<section id="deux-cartes-déterminent-la-troisième" class="slide level2">
-<h2>Deux cartes déterminent la troisième</h2>
-<p>Pour chaque attribut, la troisième carte reprend la valeur commune ou prend la seule valeur restante.</p>
-<div class="fragment">
-<div class="columns">
+<section id="combien-de-cartes-dans-le-jeu" class="slide level2">
+<h2>Combien de cartes dans le jeu ?</h2>
+<ul>
+<li class="fragment">Chacun des quatre attributs peut prendre trois valeurs.</li>
+<li class="fragment">À chaque combinaison correspond une unique carte.</li>
+<li class="fragment">Le jeu contient donc <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mn>4</mn></msup><mo>=</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">3^4=81</annotation></semantics></math> cartes</strong>.</li>
+</ul>
+</section>
+<section id="comment-compléter-un-set" class="slide level2">
+<h2>Comment compléter un SET ?</h2>
+<ul>
+<li class="fragment">Deux cartes distinctes déterminent une unique troisième carte.</li>
+<li class="fragment">Si les deux cartes ont la même couleur, la troisième garde cette couleur.</li>
+<li class="fragment">Si elles ont des formes différentes, la troisième prend la forme manquante.</li>
+</ul>
+</section>
+<section id="quelle-est-la-troisième-carte" class="slide level2">
+<h2>Quelle est la troisième carte ?</h2>
+<div class="columns" style="display: flex; text-align: center;">
 <div class="column" style="width:33.33%;">
-<div style="text-align: center;">
-<img data-src="index_files\mediabag\troisieme-carte-unique-1.svg" style="width:58.0%">
-</div>
+<img data-src="index_files\mediabag\combinatoire-premiere-carte.svg" style="width:78.0%">
 </div><div class="column" style="width:33.33%;">
-<div style="text-align: center;">
-<img data-src="index_files\mediabag\troisieme-carte-unique-2.svg" style="width:58.0%">
-</div>
+<img data-src="index_files\mediabag\combinatoire-deuxieme-carte.svg" style="width:78.0%">
 </div><div class="column" style="width:33.33%;">
-<div class="fragment" style="text-align: center;">
-<img data-src="index_files\mediabag\troisieme-carte-unique-3.svg" style="width:58.0%">
+<div class="r-stack">
+<div class="fragment fade-out" data-fragment-index="0" style="width: 100%;">
+<img data-src="index_files\mediabag\combinatoire-carte-manquante.svg" style="width:78.0%">
+</div>
+<div class="fragment" data-fragment-index="0" style="width: 100%;">
+<img data-src="index_files\mediabag\combinatoire-carte-complementaire.svg" style="width:78.0%">
+</div>
 </div>
 </div></div>
-</div>
+</section>
+<section id="combien-de-set-dans-un-jeu-de-81-cartes" class="slide level2">
+<h2>Combien de SET dans un jeu de 81 cartes ?</h2>
+<ul>
+<li class="fragment">On peut choisir les deux premières cartes, dans l’ordre, de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>81</mn><mo>×</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">81\times80</annotation></semantics></math> façons.</li>
+<li class="fragment">Chaque paire ordonnée détermine un SET.</li>
+<li class="fragment">Chaque SET est compté <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>!</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">3!=6</annotation></semantics></math> fois, une fois par permutation de ses cartes.</li>
+</ul>
 <div class="fragment">
-<p>Dans cet exemple, elle garde la couleur des deux premières et prend la forme manquante.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>81</mn><mo>×</mo><mn>80</mn></mrow><mrow><mn>3</mn><mi>!</mi></mrow></mfrac><mo>=</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>080</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> SET</mtext></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{81\times80}{3!}=1\,080\text{ SET}.</annotation></semantics></math></p>
 </div>
 </section>
-<section id="quand-aucun-set-napparaît" class="slide level2">
-<h2>Quand aucun SET n’apparaît</h2>
-<p>Pour trouver tous les SET parmi les cartes visibles, on examine chaque paire et on vérifie si la carte qui la complète est aussi visible.</p>
+<section id="combien-de-set-de-chaque-sorte" class="slide level2">
+<h2>Combien de SET de chaque sorte ?</h2>
+<p>Soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> le nombre d’attributs dont la valeur est commune aux trois cartes du SET. Les cartes étant distinctes, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">d\in\{0,1,2,3\}</annotation></semantics></math>.</p>
+<ol type="1">
+<li class="fragment">Choisir la première carte parmi les <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>81</mn><annotation encoding="application/x-tex">81</annotation></semantics></math> cartes du jeu.</li>
+<li class="fragment">Choisir les <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> attributs à conserver, de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>4</mn><mi>d</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\binom{4}{d}</annotation></semantics></math> façons.</li>
+<li class="fragment">Pour chacun des <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">4-d</annotation></semantics></math> autres attributs, choisir l’une des deux autres valeurs, de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mn>4</mn><mo>−</mo><mi>d</mi></mrow></msup><annotation encoding="application/x-tex">2^{4-d}</annotation></semantics></math> façons au total.</li>
+</ol>
 <div class="fragment">
-<p>Si les 12 cartes visibles ne contiennent aucun SET, on en retourne 3 de plus, pour un total de 15. On répète l’opération par groupes de 3 tant qu’aucun SET n’apparaît.</p>
+<p>La troisième carte est déterminée. Chaque SET est compté <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>!</mi></mrow><annotation encoding="application/x-tex">3!</annotation></semantics></math> fois.</p>
+</div>
+</section>
+<section id="répartition-des-set-par-type" class="slide level2">
+<h2>Répartition des SET par type</h2>
+<p>Pour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> attributs identiques, le nombre de SET est <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>81</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>4</mn><mi>d</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mn>2</mn><mrow><mn>4</mn><mo>−</mo><mi>d</mi></mrow></msup></mrow><mrow><mn>3</mn><mi>!</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{81\binom{4}{d}\,2^{4-d}}{3!}.</annotation></semantics></math></p>
+<div class="fragment">
+<div class="repartition-set">
+<table class="caption-top">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 19%">
+<col style="width: 51%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Attributs identiques</th>
+<th style="text-align: center;">Nombre de SET</th>
+<th style="text-align: center;">Probabilité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mn>81</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>4</mn><mn>0</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mn>2</mn><mrow><mn>4</mn><mo>−</mo><mn>0</mn></mrow></msup></mrow><mrow><mn>3</mn><mi>!</mi></mrow></mfrac></mstyle><mo>=</mo><mn>216</mn></mrow><annotation encoding="application/x-tex">\dfrac{81\binom{4}{0}\,2^{4-0}}{3!} = 216</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">20\,\%</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mn>81</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>4</mn><mn>1</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mn>2</mn><mrow><mn>4</mn><mo>−</mo><mn>1</mn></mrow></msup></mrow><mrow><mn>3</mn><mi>!</mi></mrow></mfrac></mstyle><mo>=</mo><mn>432</mn></mrow><annotation encoding="application/x-tex">\dfrac{81\binom{4}{1}\,2^{4-1}}{3!} = 432</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">40\,\%</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mn>81</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>4</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mn>2</mn><mrow><mn>4</mn><mo>−</mo><mn>2</mn></mrow></msup></mrow><mrow><mn>3</mn><mi>!</mi></mrow></mfrac></mstyle><mo>=</mo><mn>324</mn></mrow><annotation encoding="application/x-tex">\dfrac{81\binom{4}{2}\,2^{4-2}}{3!} = 324</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">30\,\%</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mn>81</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>4</mn><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mn>2</mn><mrow><mn>4</mn><mo>−</mo><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn><mi>!</mi></mrow></mfrac></mstyle><mo>=</mo><mn>108</mn></mrow><annotation encoding="application/x-tex">\dfrac{81\binom{4}{3}\,2^{4-3}}{3!} = 108</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">10\,\%</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>Total</strong></td>
+<td style="text-align: center;"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>080</mn></mrow><annotation encoding="application/x-tex">1\,080</annotation></semantics></math></strong></td>
+<td style="text-align: center;"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">100\,\%</annotation></semantics></math></strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="quelle-est-la-probabilité-de-piger-un-set" class="slide level2">
+<h2>Quelle est la probabilité de piger un SET ?</h2>
+<ul>
+<li class="fragment">On pige deux cartes sans remise.</li>
+<li class="fragment">Parmi les <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>81</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>79</mn></mrow><annotation encoding="application/x-tex">81-2=79</annotation></semantics></math> cartes restantes, une seule complète le SET.</li>
+<li class="fragment">En pigeant la troisième carte au hasard, on obtient un SET avec une probabilité de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>79</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{1}{79}</annotation></semantics></math>.</li>
+</ul>
+</section>
+<section id="combien-de-set-dans-les-12-premières-cartes" class="slide level2">
+<h2>Combien de SET dans les 12 premières cartes ?</h2>
+<ul>
+<li class="fragment">Parmi les <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math> premières cartes d’un paquet mélangé au hasard, il y a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>12</mn><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>220</mn></mrow><annotation encoding="application/x-tex">\binom{12}{3}=220</annotation></semantics></math> triplets de positions.</li>
+<li class="fragment">Les cartes à chacun de ces triplets forment un SET avec une probabilité de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>79</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{1}{79}</annotation></semantics></math>.</li>
+<li class="fragment">Par linéarité de l’espérance, on obtient en moyenne <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mn>220</mn><mn>79</mn></mfrac></mstyle><mo>≈</mo><mn>2</mn><mo>,</mo><mn>78</mn></mrow><annotation encoding="application/x-tex">\dfrac{220}{79}\approx 2{,}78</annotation></semantics></math> SET.</li>
+</ul>
+<div class="fragment">
+<p>Si la table ne contient aucun SET, on révèle trois cartes de plus. On répète l’opération tant qu’aucun SET n’apparaît.</p>
+</div>
+</section>
+<section id="combien-de-set-dans-les-n-premières-cartes" class="slide level2">
+<h2>Combien de SET dans les <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> premières cartes ?</h2>
+<p>Dans un paquet mélangé au hasard, chacun des <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\binom{n}{3}</annotation></semantics></math> triplets de positions donne un SET avec une probabilité de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>79</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{1}{79}</annotation></semantics></math>.</p>
+<div class="fragment">
+<p>Par linéarité de l’espérance, le nombre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>n</mi></msub><annotation encoding="application/x-tex">X_n</annotation></semantics></math> de SET parmi ces cartes vérifie</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mfrac><mn>1</mn><mn>79</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mn>3</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mn>81</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb{E}[X_n]=\frac{1}{79}\binom{n}{3},\qquad 3\le n\le81.</annotation></semantics></math></p>
+</div>
+</section>
+<section id="lespérance-selon-le-nombre-de-cartes" class="slide level2">
+<h2>L’espérance selon le nombre de cartes</h2>
+<div style="text-align: center;">
+<img data-src="index_files\mediabag\combinatoire-esperance-nombre-set.svg" style="width:75.0%">
+</div>
+</section></section>
+<section>
+<section id="simulations-probabilistes" class="title-slide slide level1 center" data-background-color="black" data-background-position="middle">
+<h1>Simulations probabilistes</h1>
+<div style="color: #d2d2d2;">
+<p><span data-stat-set="essais">—</span> essais par simulation</p>
+</div>
+</section>
+<section id="combien-de-set-parmi-12-cartes" class="slide level2">
+<h2>Combien de SET parmi 12 cartes ?</h2>
+<p>On tire 12 cartes sans remise et on compte tous les SET présents.</p>
+<div class="distribution-set" data-csv="data/configuration_initiale.csv" data-axe="Nombre de SET" aria-label="Distribution du nombre de SET parmi 12 cartes"></div>
+</section>
+<section id="espérance-théorique-et-moyenne-simulée" class="slide level2">
+<h2>Espérance théorique et moyenne simulée</h2>
+<p>Pour 12 cartes, l’espérance théorique est <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>79</mn></mfrac></mstyle><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>12</mn><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo></mrow><annotation encoding="application/x-tex">\dfrac{1}{79}\cdot \binom{12}{3} \approx</annotation></semantics></math> <strong><span data-stat-set="theorie">—</span></strong>.</p>
+<div class="fragment">
+<p>Sur <span data-stat-set="essais">—</span> d’essais, la moyenne simulée est <strong><span data-stat-set="moyenne">—</span></strong> SET.</p>
+</div>
+</section>
+<section id="quelle-est-la-probabilité-de-ne-voir-aucun-set" class="slide level2">
+<h2>Quelle est la probabilité de ne voir aucun SET ?</h2>
+<p>Sur <span data-stat-set="essais">—</span> d’essais, <strong><span data-stat-set="zero">—</span></strong> ne contiennent aucun SET.</p>
+<div class="fragment">
+<p>Dans ce cas, on ajoute trois cartes et on cherche à nouveau.</p>
+</div>
+</section>
+<section id="simuler-configurations-set" class="slide level2">
+<h2>À vous de simuler</h2>
+<p>Chaque essai tire 12 cartes sans remise. Les lots d’essais s’additionnent.</p>
+<div class="simulation-set">
+  <div class="commandes" role="group" aria-label="Commandes de simulation">
+    <button type="button" data-essais="100">100 essais</button>
+    <button type="button" data-essais="1000">1 000 essais</button>
+    <button type="button" data-essais="10000">10 000 essais</button>
+    <button type="button" data-reinitialiser="">Réinitialiser</button>
+  </div>
+  <dl class="mesures" aria-live="polite">
+    <div><dt>Essais cumulés</dt><dd data-simulation="essais">0</dd></div>
+    <div><dt>Moyenne de SET</dt><dd data-simulation="moyenne">—</dd></div>
+    <div><dt>Sans SET</dt><dd data-simulation="zero">—</dd></div>
+    <div><dt>Espérance théorique</dt><dd data-simulation="theorie">—</dd></div>
+  </dl>
+  <svg viewbox="0 0 930 275" role="img" aria-label="Diagramme à bâtons des fréquences simulées"></svg>
+  <div class="reference">Pointillé orange · espérance théorique</div>
+</div>
+</section>
+<section id="combien-de-cartes-restent-à-la-fin" class="slide level2">
+<h2>Combien de cartes restent à la fin ?</h2>
+<p>À chaque tour, on choisit uniformément un SET parmi ceux qui sont sur la table.</p>
+<div class="distribution-set" data-csv="data/fin_de_partie.csv" data-axe="Cartes restantes" aria-label="Distribution des cartes restantes à la fin d’une partie"></div>
+</section>
+<section id="résultats-en-fin-de-partie" class="slide level2">
+<h2>Résultats en fin de partie</h2>
+<div class="repartition-set">
+  
+<table class="tableau-fin-set caption-top" data-csv="data/fin_de_partie.csv" aria-label="Effectifs et probabilités selon le nombre de cartes restantes">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Cartes restantes</th>
+<th data-quarto-table-cell-role="th" scope="col">Effectif</th>
+<th data-quarto-table-cell-role="th" scope="col">Probabilité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td colspan="3">Chargement des résultats…</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</section>
+<section id="peut-il-rester-exactement-trois-cartes" class="slide level2">
+<h2>Peut-il rester exactement trois cartes?</h2>
+<p>On part de 81 cartes et on retire toujours les cartes par groupes de trois.</p>
+<div class="fragment">
+<p><strong>Pourquoi trois cartes restantes ne peuvent-elles jamais marquer la fin d’une partie ?</strong></p>
+<!-- ## Deux cartes déterminent la troisième
+
+Pour chaque attribut, la troisième carte reprend la valeur commune ou prend la seule valeur restante.
+
+. . .
+
+::::: {.columns}
+
+:::: {.column width="33.33%"}
+
+::: {style="text-align: center;"}
+
+```{.tikz}
+%%| filename: troisieme-carte-unique-1
+%%| width: 58%
+
+\begin{tikzpicture}
+\setcard{(0,0)}{1}{1}{1}{1}{1}
+\end{tikzpicture}
+```
+
+:::
+
+::::
+
+:::: {.column width="33.33%"}
+
+::: {style="text-align: center;"}
+
+```{.tikz}
+%%| filename: troisieme-carte-unique-2
+%%| width: 58%
+
+\begin{tikzpicture}
+\setcard{(0,0)}{2}{1}{1}{2}{1}
+\end{tikzpicture}
+```
+
+:::
+
+::::
+
+:::: {.column width="33.33%"}
+
+::: {.fragment style="text-align: center;"}
+
+```{.tikz}
+%%| filename: troisieme-carte-unique-3
+%%| width: 58%
+
+\begin{tikzpicture}
+\setcard{(0,0)}{3}{1}{1}{3}{1}
+\end{tikzpicture}
+```
+
+:::
+
+::::
+
+:::::
+
+. . .
+
+Dans cet exemple, elle garde la couleur des deux premières et prend la forme manquante.
+
+## Quand aucun SET n’apparaît
+
+Pour trouver tous les SET parmi les cartes visibles, on examine chaque paire et on vérifie si la carte qui la complète est aussi visible.
+
+. . .
+
+Si les 12 cartes visibles ne contiennent aucun SET, on en retourne 3 de plus, pour un total de 15. On répète l’opération par groupes de 3 tant qu’aucun SET n’apparaît. -->
 </div>
 </section>
 <section id="deux-questions" class="slide level2">
@@ -438,6 +709,63 @@ Marc-André Désautels
 <img data-src="index_files\mediabag\grille-verte-pleine-diagonale.svg" style="width:42.0%">
 </div>
 </section>
+<section id="des-set-en-ligne-2" class="slide level2">
+<h2>Des SET en ligne</h2>
+<div class="r-stack" style="text-align: center;">
+<div class="fragment fade-out" data-fragment-index="0" style="width: 100%;">
+<img data-src="index_files\mediabag\completer-grille-set-etape-1.svg" style="width:34.0%">
+</div>
+<div class="fragment" data-fragment-index="0" style="width: 100%;">
+<div class="fragment fade-out" data-fragment-index="1">
+<img data-src="index_files\mediabag\completer-grille-set-etape-2.svg" style="width:34.0%">
+</div>
+</div>
+<div class="fragment" data-fragment-index="1" style="width: 100%;">
+<div class="fragment fade-out" data-fragment-index="2">
+<img data-src="index_files\mediabag\completer-grille-set-etape-3.svg" style="width:34.0%">
+</div>
+</div>
+<div class="fragment" data-fragment-index="2" style="width: 100%;">
+<div class="fragment fade-out" data-fragment-index="3">
+<img data-src="index_files\mediabag\completer-grille-set-etape-4.svg" style="width:34.0%">
+</div>
+</div>
+<div class="fragment" data-fragment-index="3" style="width: 100%;">
+<div class="fragment fade-out" data-fragment-index="4">
+<img data-src="index_files\mediabag\completer-grille-set-etape-5.svg" style="width:34.0%">
+</div>
+</div>
+<div class="fragment" data-fragment-index="4" style="width: 100%;">
+<div class="fragment fade-out" data-fragment-index="5">
+<img data-src="index_files\mediabag\completer-grille-set-etape-6.svg" style="width:34.0%">
+</div>
+</div>
+<div class="fragment" data-fragment-index="5" style="width: 100%;">
+<img data-src="index_files\mediabag\completer-grille-set-etape-7.svg" style="width:34.0%">
+</div>
+</div>
+</section>
+<section id="des-set-en-ligne-3" class="slide level2">
+<h2>Des SET en ligne</h2>
+<div class="r-stack" style="text-align: center;">
+<div class="fragment fade-out" data-fragment-index="0" style="width: 100%;">
+<img data-src="index_files\mediabag\completer-set-grille-prolongee.svg" style="width:32.0%">
+</div>
+<div class="fragment" data-fragment-index="0" style="width: 100%;">
+<div class="fragment fade-out" data-fragment-index="1">
+<img data-src="index_files\mediabag\completer-set-diagonale-prolongee.svg" style="width:32.0%">
+</div>
+</div>
+<div class="fragment" data-fragment-index="1" style="width: 100%;">
+<div class="fragment fade-out" data-fragment-index="2">
+<img data-src="index_files\mediabag\completer-set-colonne-prolongee.svg" style="width:32.0%">
+</div>
+</div>
+<div class="fragment" data-fragment-index="2" style="width: 100%;">
+<img data-src="index_files\mediabag\completer-set-diagonale-coin.svg" style="width:32.0%">
+</div>
+</div>
+</section>
 <section id="le-corps-mathbbf_3" class="slide level2">
 <h2>Le corps <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝔽</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\mathbb{F}_3</annotation></semantics></math></h2>
 <ul>
@@ -477,6 +805,89 @@ Marc-André Désautels
 <div style="text-align: center;">
 <img data-src="index_files\mediabag\carte-set-correspondance.svg" style="width:60.0%" alt="Pour 0, 1 et 2 respectivement, nombre 1, 2, 3 ; remplissage vide, hachuré, plein ; couleur rouge, verte, violette ; forme ovale, vague, losange.">
 </div>
+</div>
+</section>
+<section id="lespace-vectoriel-mathbbf_34" class="slide level2">
+<h2>L’espace vectoriel <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>𝔽</mi><mn>3</mn><mn>4</mn></msubsup><annotation encoding="application/x-tex">\mathbb{F}_3^4</annotation></semantics></math></h2>
+<p>Nous pouvons représenter chaque carte par un vecteur à quatre composantes dans <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>𝔽</mi><mn>3</mn><mn>4</mn></msubsup><annotation encoding="application/x-tex">\mathbb{F}_3^4</annotation></semantics></math>.</p>
+<ul>
+<li class="fragment">Remarquons qu’additionner un élément de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝔽</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\mathbb{F}_3</annotation></semantics></math> à lui-même trois fois donne <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>.</li>
+<li class="fragment"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>x</mi><mo>+</mo><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x+x+x = 0</annotation></semantics></math> pour tout <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><msub><mi>𝔽</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">x\in\mathbb{F}_3</annotation></semantics></math>.</li>
+<li class="fragment">De la même manière, additionner trois éléments distincts de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝔽</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\mathbb{F}_3</annotation></semantics></math> donne aussi <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>.</li>
+<li class="fragment"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0+1+2 = 0</annotation></semantics></math>.</li>
+</ul>
+</section>
+<section id="lespace-vectoriel-mathbbf_34-1" class="slide level2">
+<h2>L’espace vectoriel <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>𝔽</mi><mn>3</mn><mn>4</mn></msubsup><annotation encoding="application/x-tex">\mathbb{F}_3^4</annotation></semantics></math></h2>
+<ul>
+<li class="fragment">Trois éléments de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝔽</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\mathbb{F}_3</annotation></semantics></math> qui sont tous identiques ou tous différents ont pour somme <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>.</li>
+<li class="fragment">Au contraire, si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> sont des éléments distincts de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝔽</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\mathbb{F}_3</annotation></semantics></math>, alors:</li>
+</ul>
+<div class="fragment">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>=</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo>≠</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">x+y+y=x+2y=x-y\neq 0.</annotation></semantics></math></p>
+</div>
+<div class="fragment">
+<blockquote>
+<p>Les cartes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>1</mn></msub><annotation encoding="application/x-tex">c_1</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>2</mn></msub><annotation encoding="application/x-tex">c_2</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>3</mn></msub><annotation encoding="application/x-tex">c_3</annotation></semantics></math> dans <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>𝔽</mi><mn>3</mn><mn>4</mn></msubsup><annotation encoding="application/x-tex">\mathbb{F}_3^4</annotation></semantics></math> forment un SET si et seulement si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>+</mo><msub><mi>c</mi><mn>2</mn></msub><mo>+</mo><msub><mi>c</mi><mn>3</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_1+c_2+c_3=0</annotation></semantics></math>.</p>
+</blockquote>
+</div>
+</section>
+<section id="une-interprétation-géométrique-des-set" class="slide level2">
+<h2>Une interprétation géométrique des SET</h2>
+<p>Soit deux cartes distinctes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>,</mo><msub><mi>c</mi><mn>2</mn></msub><mo>∈</mo><msubsup><mi>𝔽</mi><mn>3</mn><mn>4</mn></msubsup></mrow><annotation encoding="application/x-tex">c_1,c_2\in\mathbb{F}_3^4</annotation></semantics></math>. La droite passant par ces deux points est donnée par</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒟</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><msub><mi>c</mi><mn>1</mn></msub><mo>+</mo><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>c</mi><mn>2</mn></msub><mo>−</mo><msub><mi>c</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><mi>λ</mi><mo>∈</mo><msub><mi>𝔽</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathcal{D}=\left\{c_1+\lambda(c_2-c_1)\mid\lambda\in\mathbb{F}_3\right\}.
+</annotation></semantics></math></p>
+<div class="columns" style="align-items: center;">
+<div class="column" style="width:60%;">
+<div class="fragment" data-fragment-index="1">
+<p>Puisque <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝔽</mi><mn>3</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathbb{F}_3=\{0,1,2\}</annotation></semantics></math> et que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>2</mn></msub><mo>−</mo><msub><mi>c</mi><mn>1</mn></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_2-c_1\ne 0</annotation></semantics></math>, la droite contient exactement trois points.</p>
+<ul>
+<li>Pour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda=0</annotation></semantics></math>, on obtient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>1</mn></msub><annotation encoding="application/x-tex">c_1</annotation></semantics></math>.</li>
+<li>Pour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda=1</annotation></semantics></math>, on obtient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>2</mn></msub><annotation encoding="application/x-tex">c_2</annotation></semantics></math>.</li>
+<li>Pour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda=2</annotation></semantics></math>, on obtient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>3</mn></msub><mo>=</mo><msub><mi>c</mi><mn>1</mn></msub><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msub><mi>c</mi><mn>2</mn></msub><mo>−</mo><msub><mi>c</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c_3=c_1+2(c_2-c_1)</annotation></semantics></math>.</li>
+</ul>
+</div>
+<div class="fragment" data-fragment-index="2">
+<p>Dans <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝔽</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\mathbb{F}_3</annotation></semantics></math>, on a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">2=-1</annotation></semantics></math>. Ainsi, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>c</mi><mn>3</mn></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>c</mi><mn>1</mn></msub><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msub><mi>c</mi><mn>2</mn></msub><mo>−</mo><msub><mi>c</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>2</mn><msub><mi>c</mi><mn>2</mn></msub><mo>−</mo><msub><mi>c</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>−</mi><msub><mi>c</mi><mn>2</mn></msub><mo>−</mo><msub><mi>c</mi><mn>1</mn></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{align*}
+c_3 &amp;= c_1+2(c_2-c_1)\\
+    &amp;= 2c_2-c_1\\
+    &amp;= -c_2-c_1.
+\end{align*}
+</annotation></semantics></math></p>
+</div>
+<div class="fragment" data-fragment-index="3">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>3</mn></msub><mo>=</mo><mi>−</mi><msub><mi>c</mi><mn>1</mn></msub><mo>−</mo><msub><mi>c</mi><mn>2</mn></msub><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><msub><mi>c</mi><mn>1</mn></msub><mo>+</mo><msub><mi>c</mi><mn>2</mn></msub><mo>+</mo><msub><mi>c</mi><mn>3</mn></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c_3=-c_1-c_2\quad\Longleftrightarrow\quad c_1+c_2+c_3=0.
+</annotation></semantics></math></p>
+<p>Ainsi, trois cartes distinctes forment un SET si et seulement si leurs points appartiennent à une même droite affine.</p>
+</div>
+</div><div class="column" style="width:40%;">
+<div class="fragment" data-fragment-index="0">
+<img data-src="index_files\mediabag\fig-droite-affine-set-f3.svg" style="width:95.0%">
+</div>
+</div></div>
+<div class="fragment" data-fragment-index="4" style="border: 1.5px solid currentColor; padding: 0.3em 0.5em; text-align: center; font-size: 1.08em;">
+<p><strong>Les SET correspondent exactement aux droites affines de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>𝔽</mi><mn>3</mn><mn>4</mn></msubsup><annotation encoding="application/x-tex">\mathbb{F}_3^4</annotation></semantics></math>.</strong></p>
+</div>
+</section></section>
+<section>
+<section id="la-géométrie-de-mathbbf_3d" class="title-slide slide level1 center" data-background-color="black" data-background-position="middle">
+<h1>La géométrie de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>𝔽</mi><mn>3</mn><mi>d</mi></msubsup><annotation encoding="application/x-tex">\mathbb{F}_3^d</annotation></semantics></math></h1>
+
+</section>
+<section id="la-géométrie-de-mathbbf_3d-1" class="slide level2">
+<h2>La géométrie de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>𝔽</mi><mn>3</mn><mi>d</mi></msubsup><annotation encoding="application/x-tex">\mathbb{F}_3^d</annotation></semantics></math></h2>
+</section>
+<section id="un-invariant-dans-mathbbf_34" class="slide level2">
+<h2>Un invariant dans <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>𝔽</mi><mn>3</mn><mn>4</mn></msubsup><annotation encoding="application/x-tex">\mathbb{F}_3^4</annotation></semantics></math></h2>
+<p>Chaque coordonnée prend les valeurs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> exactement <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>27</mn><annotation encoding="application/x-tex">27</annotation></semantics></math> fois. La somme des 81 cartes est donc nulle.</p>
+<div class="fragment">
+<p>Retirer un SET conserve la somme des cartes qui n’ont pas été retirées, puisque <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>+</mo><msub><mi>c</mi><mn>2</mn></msub><mo>+</mo><msub><mi>c</mi><mn>3</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_1+c_2+c_3=0</annotation></semantics></math> pour chaque SET.</p>
+</div>
+<div class="fragment">
+<p>S’il reste exactement trois cartes, leur somme est nulle. Elles sont distinctes et forment donc un SET. <strong>La partie continue.</strong></p>
 
 </div>
 </section></section>
