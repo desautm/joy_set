@@ -1,0 +1,46 @@
+name: Validation Quarto
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quarto-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: Rendu Quarto et ressources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TEXINPUTS: "${{ github.workspace }}/tex:"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.14"
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: "1.9.36"
+      - name: Installer les outils TikZ
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y texlive-latex-extra texlive-pictures inkscape
+      - name: Installer et tester les dépendances Python
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+          python -m unittest discover -s simulations -v
+      - name: Vérifier la version à publier
+        run: python tools/verifier_publication.py
+      - name: Compiler et vérifier le résultat
+        run: |
+          quarto render index.qmd
+          python tools/verifier_publication.py
+          git diff --exit-code -- data/
